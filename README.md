@@ -133,6 +133,44 @@ npm test
 
 52 tests, covering each rule with its safe variant, suppression comments, line numbers after multi-byte characters, parse errors, and the CLI formats. CI also runs the action itself against the safe and unsafe examples.
 
+## Run it locally
+
+### macOS
+
+Install Node 22 (`brew install node@22` or `nvm install 22`), then:
+
+```sh
+git clone https://github.com/wonderful-guy/migration-guard.git
+cd migration-guard
+npm install
+npm test
+npm run build && node dist/cli.js examples/unsafe
+```
+
+### Windows (PowerShell)
+
+Install Node 22 (`winget install OpenJS.NodeJS.LTS`), then:
+
+```powershell
+git clone https://github.com/wonderful-guy/migration-guard.git
+cd migration-guard
+npm install
+npm test
+npm run build && node dist/cli.js examples/unsafe
+```
+
+### Linux
+
+Install Node 22 (via [nvm](https://github.com/nvm-sh/nvm) or NodeSource), then:
+
+```sh
+git clone https://github.com/wonderful-guy/migration-guard.git
+cd migration-guard
+npm install
+npm test
+npm run build && node dist/cli.js examples/unsafe
+```
+
 ## Author
 
 Built by Roman Baranov. [LinkedIn](https://www.linkedin.com/in/deserwantus) · [Portfolio](https://wonderful-guy.github.io) · [GitHub](https://github.com/wonderful-guy)
