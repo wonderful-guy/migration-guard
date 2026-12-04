@@ -1,0 +1,65 @@
+{
+  "name": "migration-guard",
+  "version": "0.1.0",
+  "description": "Lint Postgres migrations for destructive and locking SQL. CLI and GitHub Action, using the real Postgres parser.",
+  "keywords": [
+    "postgres",
+    "migrations",
+    "lint",
+    "sql",
+    "github-action",
+    "zero-downtime",
+    "ci"
+  ],
+  "license": "MIT",
+  "author": "Roman Baranov",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wonderful-guy/migration-guard.git"
+  },
+  "homepage": "https://github.com/wonderful-guy/migration-guard#readme",
+  "bugs": {
+    "url": "https://github.com/wonderful-guy/migration-guard/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "bin": {
+    "migration-guard": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "action.yml"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/cli.ts --format esm,cjs --dts --clean",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "libpg-query": "^18.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsup": "^8.5.1",
+    "typescript": "~5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

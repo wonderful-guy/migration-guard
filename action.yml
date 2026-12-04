@@ -1,0 +1,49 @@
+name: migration-guard
+description: Lint Postgres migrations for destructive and locking SQL, with inline annotations on the pull request.
+author: Roman Baranov
+branding:
+  icon: shield
+  color: blue
+inputs:
+  paths:
+    description: Space separated files or directories with .sql migrations.
+    required: false
+    default: migrations
+  since:
+    description: Only lint .sql files added or changed since this git ref, e.g. origin/main. Needs fetch-depth 0 on checkout.
+    required: false
+    default: ''
+  fail-on:
+    description: error, warning or none.
+    required: false
+    default: error
+  config:
+    description: Path to a .migration-guard.json config file.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+    - name: Set up Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: 22
+    - name: Build migration-guard
+      shell: bash
+      run: |
+        cd "$GITHUB_ACTION_PATH"
+        npm ci --no-audit --no-fund --ignore-scripts
+        npm run build
+    - name: Lint migrations
+      shell: bash
+      env:
+        MG_PATHS: ${{ inputs.paths }}
+        MG_SINCE: ${{ inputs.since }}
+        MG_FAIL_ON: ${{ inputs.fail-on }}
+        MG_CONFIG: ${{ inputs.config }}
+      run: |
+        args=(--format github --fail-on "$MG_FAIL_ON")
+        [ -n "$MG_SINCE" ] && args+=(--since "$MG_SINCE")
+        [ -n "$MG_CONFIG" ] && args+=(--config "$MG_CONFIG")
+        # Word splitting on MG_PATHS is intended: it is a space separated list.
+        node "$GITHUB_ACTION_PATH/dist/cli.js" $MG_PATHS "${args[@]}"

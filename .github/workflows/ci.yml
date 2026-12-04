@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Safe migrations pass
+        uses: ./
+        with:
+          paths: examples/safe
+      - name: Unsafe migrations fail
+        id: unsafe
+        continue-on-error: true
+        uses: ./
+        with:
+          paths: examples/unsafe
+      - name: Check the unsafe run failed
+        if: steps.unsafe.outcome != 'failure'
+        run: |
+          echo "Expected migration-guard to fail on examples/unsafe"
+          exit 1
